@@ -29,6 +29,25 @@ Choose an empty suffix when no unit follows the number:
 
 .. autofunction:: described_size
 
+Coloring a table
+----------------
+
+Use the same scale to compare values across columns. For example, the two
+readings of 15 below have the same color, and the station names keep their
+plain background.
+
+>>> import pandas as pd
+>>> from fxutil import colored_table
+>>> readings = pd.DataFrame({
+...     "station": ["A", "B"], "morning": [10, 15], "evening": [15, 20]
+... })
+>>> table = colored_table(readings, cmap="viridis")
+
+In a notebook, put ``table`` at the end of the cell to display it. In a
+script, use ``table.to_html()`` to get the HTML and its styles.
+
+.. autofunction:: colored_table
+
 Selecting and checking values
 -----------------------------
 

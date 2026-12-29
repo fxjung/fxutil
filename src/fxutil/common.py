@@ -10,6 +10,43 @@ import pygit2
 from pympler.asizeof import asizeof
 
 
+def colored_table(frame: pd.DataFrame, cmap="viridis"):
+    """Return a pandas Styler with one color scale across numeric cells.
+
+    Use a Matplotlib colormap name or colormap object for ``cmap``. Equal
+    finite values in different columns receive the same background color.
+    Only real numeric columns contribute to the scale. Missing and infinite
+    values stay unshaded. Text and index labels are escaped for HTML display.
+    As with pandas styling, use unique row and column labels. The input
+    DataFrame is unchanged.
+    """
+    numeric = frame.select_dtypes(
+        include=np.number, exclude=[np.complexfloating, np.timedelta64]
+    )
+    style = (
+        frame.style.format(escape="html")
+        .format_index(escape="html", axis=0)
+        .format_index(escape="html", axis=1)
+    )
+    values = numeric.to_numpy(dtype=float, na_value=np.nan)
+    finite = values[np.isfinite(values)]
+    if not finite.size:
+        return style
+
+    def clear_missing(value):
+        if pd.isna(value) or not np.isfinite(value):
+            return "background-color: transparent; color: inherit;"
+        return ""
+
+    return style.background_gradient(
+        cmap=cmap,
+        axis=None,
+        subset=numeric.columns,
+        vmin=finite.min(),
+        vmax=finite.max(),
+    ).map(clear_missing, subset=numeric.columns)
+
+
 def fmt_bytes(s):
     """Return a (value, unit) pair for a positive byte count.
 

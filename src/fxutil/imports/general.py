@@ -55,6 +55,7 @@ from fxutil.common import (
     thing,
     get_unique_with_bang,
     bunny,
+    colored_table,
     minmax,
     mmr,
     permute,

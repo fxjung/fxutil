@@ -4,6 +4,7 @@ from IPython import get_ipython
 
 from fxutil.common import (
     bunny,
+    colored_table,
     described_size,
     fmt_bytes,
     get_git_repo_path,
@@ -46,6 +47,7 @@ __all__ = [
     "thing",
     "get_unique_with_bang",
     "bunny",
+    "colored_table",
     "Combi",
     "parse_combi_args",
     "LabelMaker",
