@@ -28,6 +28,7 @@ dependencies = [
     "scipy",
     "numpy",
     "pandas",
+    "jinja2",
     "networkx",
     "seaborn",
     "pympler",
